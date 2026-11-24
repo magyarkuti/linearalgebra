@@ -4766,17 +4766,15 @@ együttes alkalmazásaként kapjuk a következő lemmát.
     $M=\lin\left( \left\{ x_1,\ldots,x_n \right\}\right)=V. $
 \end{proof}
 \subsection{Rang és feszítőrang}
-\Aaz{pr:rang}. állítást, azaz a Rangtételt a dimenzió fogalmának ismeretében úgy is fogalmazhatjuk, hogy \emph{tetszőleges nem zérus mátrixra az oszlopvektortér dimenziója egybeesik a feszítőranggal, és a sorvektortér dimenziója is azonos a feszítőranggal.}
+Ebben a szakaszban azt gondoljuk meg, hogy \aaz{pr:rang}. állítást, azaz a Rangtételt a dimenzió fogalmának ismeretében úgy is fogalmazhatjuk, hogy \emph{tetszőleges nem zérus mátrixra az oszlopvektortér dimenziója egybeesik a feszítőranggal, és a sorvektortér dimenziója is azonos a feszítőranggal.}
 \begin{definition}[mátrix rangja]\index{rang}
-    Egy mátrix \emph{rangja} az oszlopai által generált vektortér dimenziója.
+    Egy mátrix \emph{rangja} az oszlopai által generált altér dimenziója.
 \end{definition}
-A Rangtétel tehát azt állítja, hogy nem zérus mátrixra a feszítőrang, a rang, azaz az oszlopvektortér dimenziószáma, és a sorvektortér dimenziószáma azonosak.
-
 A zérus mátrixra a feszítőrang fogalmát nem definiáltuk, de az nyilvánvaló, hogy ebben az esetben az oszlopvektortér és a sorvektortér is 0 dimenziós.
 
-Most felejtsük el egy pillanatra, hogy igazoltuk már a Rangtételt.
-A feszítőrang fogalma nélkül, de a dimenzió fogalma ismeretében gondoljuk át a Rangtétel klasszikus alakját. 
-\begin{proposition}
+Először a feszítőrang fogalma nélkül, 
+de a bázis faktorizáció ismeretében gondoljuk újra a Rangtételt, majd a feszítőrang fogalmával és a Gauss--Jordan-eliminációra való hivatkozás nélkül gondoljuk meg a feszítőrang és a rang fogalmának azonos voltát.
+\begin{proposition}[Rangtétel]
     Tetszőleges mátrixra az oszlopvektortér és a sorvektortér azonos dimenziós alterek.
 \end{proposition}
 \begin{proof}
@@ -4784,12 +4782,77 @@ A feszítőrang fogalma nélkül, de a dimenzió fogalma ismeretében gondoljuk 
     a mátrix bázisfaktorizációja, ahol $B$ oszlopainak rendszere a mátrix oszlopvektorterének egy bázisa,
     és $C$ sorainak rendszere a sorvektortér egy bázisa.
     Mivel itt $B$ oszlopainak száma azonos $C$ sorainak számával, ezért az oszlopvektortér és a sorvektortér azonos dimenziós vektorterek.
-\footnote{%
-Érdemes felfigyelni rá, hogy milyen döbbenetesen szimpla gondolat, de persze a mélyén a dimenzió fogalma, azaz a Steinitz-lemma rejlik.}
-\end{proof}% 
+\end{proof}
+\begin{proof}
+ \Aaz{pr:rang}. állítás szerint bármely maximális lineárisan független oszlop(sor-)rendszer elemszáma a feszítőrang. 
+Világos viszont, hogy az oszlopok egy maximális lineárisan független rendszere valamennyi oszlopot is generálja, 
+ezért az egyben az oszloptér egy bázisa is. 
+Emiatt egy maximális lineárisan független oszloprendszer elemszáma az oszloptér dimenziója, 
+ami pedig a rang. 
+Ugyanígy kapjuk, hogy bármely maximális lineárisan független sorrendszer elemszáma is a sortér dimenziója.
+Megmutattuk tehát, hogy a feszítőrang a dimenzió száma mind az oszlopok, mind a sorok generálta altérnek.
+\end{proof}
 Persze ebből az alakból is látszik, hogy az oszlopok közül bárhogyan is választok ki egy maximális lineárisan független rendszert e vektorrendszerek elemszáma azonos lesz.
 Más szavakkal: A Gauss\,--\,Jordan-elimináció során, akárhogyan is választok pivot elemeket\index{pivot elem},
 az utolsó táblázatban a nem csupa zérus sorok száma mindig azonos, mégpedig egyenlő a sorvektortér dimenziójának számával, azaz a mátrix rangjával.
+
+\begin{definition}
+    Ha $A$ egy $n\times m$ méretű mátrix, akkor a mátrix \emph{magterén}\index{magtér} az 
+    \[
+        \left\{ x\in \mathbb{F}^m:Ax=0 \right\}
+    \]
+    homogén lineáris egyenletrendszer megoldás alterét értjük.
+    Az $A$ \emph{defektusa}\index{defektus} a magtér dimenziója.
+\end{definition}
+\begin{proposition}
+    Minden mátrix esetén a rang és a defektus összege az oszlopok száma.
+\end{proposition}
+\begin{proof}
+    Tegyük fel, hogy $\left\{ x_1,\dots,x_s \right\}\subseteq \mathbb{F}^m$ bázisa a magtérnek.
+    Egészítsük ki ezt a lineárisan független rendszert az egész $\mathbb{F^m}$ bázisává:
+    \[
+        \left\{ x_1,\dots,x_s,x_{s+1},\dots,x_m \right\}.
+    \]
+    Megmutatjuk, hogy az $\left\{ Ax_{s+1},\dots,Ax_m \right\}$ vektorrendszer az oszlopvektortér egy bázisa.
+
+    Lineárisan független: Tegyük fel, hogy valamely $\alpha_k$ testbeli skalárokra
+    $\sum_{k=s+1}^m\alpha_kAx_k=0$. 
+    Ekkor 
+    $
+    A(\sum_{k=s+1}^m\alpha_kx_k)
+    =
+    \sum_{k=s+1}^m\alpha_kAx_k
+    =0
+    $, 
+    ergo az $u=\sum_{k=s+1}^m\alpha_kx_k$ vektor a magtér egy eleme. 
+    No de, $\left\{ x_1,\dots,x_s \right\}\subseteq \mathbb{F}^m$ a magtér egy generátorrendszere,
+    emiatt valamely $\alpha_1,\dots,\alpha_s$ skalárokkal
+    \[
+        \sum_{j=1}^s\alpha_jx_j=\sum_{k=s+1}^m\alpha_kx_k.
+    \]
+    A bázis lineárisan függetlensége szerint ez csak úgy lehetséges, 
+    ha $\alpha_k=0$ minden $s+1\leq k\leq m$ mellett.
+
+    Generátorrendszer: Legyen $z$ az oszloptér egy eleme. 
+    Létezik tehát $x\in \mathbb{F}^m$, amelyre $Ax=z$. 
+    Persze az $\mathbb{F}^m$ fenti bázisa előállítja $x$-et, azaz valamely skalárokkal 
+    \[
+        x=\sum_{j=1}^m\lambda_jx_j.
+    \]
+    Mivel az első $s$ darab bázis elem $A$ képe zérus, 
+    ezért a 
+    \[
+        z=Ax
+        =
+        A(\sum_{j=1}^m\lambda_jx_j)
+        =
+        \sum_{j=1}^m\lambda_jAx_j
+        =
+        \sum_{j=s+1}^m\lambda_jAx_j.
+    \]
+    Ezt kellett belátni, hiszen ekkor a rang $m-s$, amíg a defektus $s$,
+    ergo a rang és a defektus összege az oszlopok száma.
+\end{proof}
 \chapter{Koordinátázás}
 \scwords A koordináta-tér fogalmát vezetjük be.
 Látni fogjuk, hogy véges dimenziós vektortérre ,,lényegében'' az egyetlen példa,
