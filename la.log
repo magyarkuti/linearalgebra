@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.10.1)  28 NOV 2026 08:00
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.10.1)  28 NOV 2026 13:45
  restricted system commands enabled.
  file:line:error style messages enabled.
 **la.tex
@@ -4026,54 +4026,54 @@ LaTeX Font Info:    Font shape `TU/TeXGyreAdventor(0)/b/n' will be
 fejezet 3.
 [63
 
-] [64] [65] [66] [67] [68] [69] [70]
+] [64] [65] [66] [67] [68] [69] [70] [71] [72]
 fejezet 4.
-[71
+[73
 
-] [72] [73] [74
+] [74] [75] [76
 
 ]
 fejezet 5.
-[75] [76] [77] [78] [79] [80]
+[77] [78] [79] [80] [81] [82]
 fejezet 6.
-[81
+[83
 
-] [82] [83] [84] [85] [86
+] [84] [85] [86] [87] [88
 
-] [87] [88]
+] [89] [90]
 fejezet 7.
-[89
+[91
 
-] [90] [91] [92] [93] [94] [95] [96]
+] [92] [93] [94] [95] [96] [97] [98]
 fejezet 8.
-[97
+[99
 
-] [98] [99] [100
+] [100] [101] [102
 
 ]
 fejezet 9.
-[101] [102] [103] [104
+[103] [104] [105] [106
 
 ]
 fejezet 10.
-[105] [106] [107] [108] [109] [110] [111] [112] [113] [114] [115] [116]
-[117] [118
+[107] [108] [109] [110] [111] [112] [113] [114] [115] [116] [117] [118]
+[119] [120
 
 ]
 fejezet 11.
-[119] [120] [121] [122]
+[121] [122] [123] [124]
 fejezet 12.
-[123
+[125
 
-] [124] [125] [126] [127] [128
+] [126] [127] [128] [129] [130
 
 ]
 fejezet 13.
-[129] [130] [131] [132
+[131] [132] [133] [134
 
 ]
 fejezet 14.
-[133] [134] [135] [136]
+[135] [136] [137] [138]
 Package microtype Info: Character `ﬆ' is missing
 (microtype)             in font `TU/TeXGyrePagella(1)/b/n/10'.
 (microtype)             Ignoring protrusion settings for this character.
@@ -4299,7 +4299,7 @@ Package microtype Info: Character `⁺' is missing
 Package microtype Info: Character `⁻' is missing
 (microtype)             in font `TU/TeXGyrePagella(1)/b/n/5.5'.
 (microtype)             Ignoring protrusion settings for this character.
- [137] [138] [139]
+ [139] [140] [141]
 Package microtype Info: Character `ﬆ' is missing
 (microtype)             in font `TU/TeXGyrePagella(1)/b/n/8'.
 (microtype)             Ignoring protrusion settings for this character.
@@ -4525,72 +4525,72 @@ Package microtype Info: Character `⁺' is missing
 Package microtype Info: Character `⁻' is missing
 (microtype)             in font `TU/TeXGyrePagella(1)/b/n/5'.
 (microtype)             Ignoring protrusion settings for this character.
- [140] [141] [142
+ [142] [143] [144
 
 ]
 fejezet 15.
-[143] [144] [145] [146]
+[145] [146] [147] [148]
 fejezet 16.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `DejavuSans' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-[147
+[149
 
-] [148] [149] [150] [151] [152] [153] [154] [155] [156] [157] [158]
-[159] [160] [161] [162] [163] [164] [165] [166]
+] [150] [151] [152] [153] [154] [155] [156] [157] [158] [159] [160]
+[161] [162] [163] [164] [165] [166] [167] [168]
 fejezet 17.
-[167
+[169
 
-] [168] [169] [170] [171] [172] [173] [174] [175] [176] [177] [178
+] [170] [171] [172] [173] [174] [175] [176] [177] [178] [179] [180
 
 ]
 fejezet 18.
-[179] [180] [181] [182] [183] [184]
+[181] [182] [183] [184] [185] [186]
 fejezet 19.
-[185
+[187
 
-] [186] [187] [188] [189] [190
+] [188] [189] [190] [191] [192
 
 ]
 fejezet 20.
-[191] [192] [193] [194] [195] [196
+[193] [194] [195] [196] [197] [198
 
 ]
 fejezet 21.
-[197] [198] [199] [200] [201] [202] [203] [204] [205] [206] [207] [208]
-[209] [210] [211
+[199] [200] [201] [202] [203] [204] [205] [206] [207] [208] [209] [210]
+[211] [212] [213
 
-] [212]
+] [214]
 Függelék A.
-[213
+[215
 
-] [214] [215] [216] [217] [218] [219] [220]
+] [216] [217] [218] [219] [220] [221] [222]
 Függelék B.
-[221
+[223
 
-] [222] [223] [224] [225] [226] [227] [228] [229] [230]
+] [224] [225] [226] [227] [228] [229] [230] [231] [232]
 Függelék C.
-[231
+[233
 
-] [232]
-FiXme Note: 'Ide hivatkozás kell' on input line 17094.
-FiXme Note: 'Ide is hivatkozás kell' on input line 17097.
- [233] [234] [235]
+] [234]
+FiXme Note: 'Ide hivatkozás kell' on input line 17254.
+FiXme Note: 'Ide is hivatkozás kell' on input line 17257.
+ [235] [236] [237]
 FiXme Note: 'Csak abból, hogy rangnyi darab diád, már abból is következik,
- hogy függetlenek!' on input line 17451.
+ hogy függetlenek!' on input line 17611.
 
 
-FiXme Warning: 'Hivatkozás!!' on input line 17482.
+FiXme Warning: 'Hivatkozás!!' on input line 17642.
 
-[236]
+[238]
 
-FiXme Warning: 'Hivatkozás!' on input line 17627.
+FiXme Warning: 'Hivatkozás!' on input line 17787.
 
-[237] [238] [239] [240] [241] [242] (./la.ind [243
+[239] [240] [241] [242] [243] [244] (./la.ind [245
 
 
-] [244
+] [246
 
 ]
 Package microtype Info: Character `ﬆ' is missing
@@ -4668,9 +4668,9 @@ Package microtype Info: Character `⁺' is missing
 Package microtype Info: Character `⁻' is missing
 (microtype)             in font `TU/TeXGyrePagella(0)/b/n/12'.
 (microtype)             Ignoring protrusion settings for this character.
- [245
+ [247
 
-] [246] [247])
+] [248] [249])
 
 FiXme Summary: Number of notes: 3,
 (FiXme)        Number of warnings: 2,
@@ -4687,23 +4687,23 @@ LaTeX2e <2026-06-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `la.out' has not changed.
-(rerunfilecheck)             Checksum: 7E14725BA7DD8A65C1FBFABB80AFDC07;19290.
+(rerunfilecheck)             Checksum: 7E1A31048EFDEAF268B35FABCF46ADA8;19339.
 Package logreq Info: Writing requests to 'la.run.xml'.
 
 \openout1 = la.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 41120 strings out of 475604
+ 41124 strings out of 475604
  156333,2373549 words of node,token memory allocated
- 5342 words of node memory still in use:
+ 5354 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 58 glue, 4 kern, 1 penalty, 2 margin_k
-ern, 4 glyph, 923 attribute, 198 glue_spec, 923 attribute_list, 3 write, 1 pdf_a
+ern, 4 glyph, 926 attribute, 198 glue_spec, 926 attribute_list, 3 write, 1 pdf_a
 ction nodes
-   avail lists: 1:15,2:1441,3:443,4:147,5:1044,6:271,7:10988,8:136,9:2826,10:26,
+   avail lists: 1:15,2:1441,3:443,4:147,5:1044,6:270,7:10988,8:136,9:2826,10:26,
 11:1203
- 62284 multiletter control sequences out of 65536+600000
- 186 fonts using 56238311 bytes
+ 62285 multiletter control sequences out of 65536+600000
+ 186 fonts using 56238415 bytes
  86i,17n,115p,1194b,2218s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/texlive/texdir/texmf-dist/fonts/truetype/public/dejavu/DejaVuSans.ttf></op
 t/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyrepagella-bold.o
@@ -4720,10 +4720,10 @@ otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyrecursor
 -bold.otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyre
 pagella-regular.otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gy
 re/texgyrecursor-regular.otf>
-Output written on la.pdf (247 pages, 9410436 bytes).
+Output written on la.pdf (249 pages, 9420699 bytes).
 
-PDF statistics: 3161 PDF objects out of 3580 (max. 8388607)
- 2843 compressed objects within 29 object streams
- 1189 named destinations out of 1200 (max. 1048576)
+PDF statistics: 3172 PDF objects out of 3580 (max. 8388607)
+ 2852 compressed objects within 29 object streams
+ 1192 named destinations out of 1200 (max. 1048576)
  809 words of extra memory for PDF output out of 10000 (max. 100000000)
 
