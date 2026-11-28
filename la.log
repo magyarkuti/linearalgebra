@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.10.1)  24 NOV 2026 21:24
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.10.1)  28 NOV 2026 08:00
  restricted system commands enabled.
  file:line:error style messages enabled.
 **la.tex
@@ -4574,18 +4574,18 @@ Függelék C.
 [231
 
 ] [232]
-FiXme Note: 'Ide hivatkozás kell' on input line 17078.
-FiXme Note: 'Ide is hivatkozás kell' on input line 17081.
+FiXme Note: 'Ide hivatkozás kell' on input line 17094.
+FiXme Note: 'Ide is hivatkozás kell' on input line 17097.
  [233] [234] [235]
 FiXme Note: 'Csak abból, hogy rangnyi darab diád, már abból is következik,
- hogy függetlenek!' on input line 17435.
+ hogy függetlenek!' on input line 17451.
 
 
-FiXme Warning: 'Hivatkozás!!' on input line 17466.
+FiXme Warning: 'Hivatkozás!!' on input line 17482.
 
 [236]
 
-FiXme Warning: 'Hivatkozás!' on input line 17611.
+FiXme Warning: 'Hivatkozás!' on input line 17627.
 
 [237] [238] [239] [240] [241] [242] (./la.ind [243
 
@@ -4694,16 +4694,16 @@ Package logreq Info: Writing requests to 'la.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 41119 strings out of 475604
+ 41120 strings out of 475604
  156333,2373549 words of node,token memory allocated
- 5331 words of node memory still in use:
-   8 hlist, 2 vlist, 2 rule, 1 local_par, 57 glue, 4 kern, 1 penalty, 2 margin_k
-ern, 4 glyph, 922 attribute, 198 glue_spec, 922 attribute_list, 3 write, 1 pdf_a
+ 5342 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 58 glue, 4 kern, 1 penalty, 2 margin_k
+ern, 4 glyph, 923 attribute, 198 glue_spec, 923 attribute_list, 3 write, 1 pdf_a
 ction nodes
-   avail lists: 1:15,2:1441,3:443,4:147,5:1044,6:271,7:10989,8:136,9:2826,10:26,
+   avail lists: 1:15,2:1441,3:443,4:147,5:1044,6:271,7:10988,8:136,9:2826,10:26,
 11:1203
  62284 multiletter control sequences out of 65536+600000
- 186 fonts using 56238207 bytes
+ 186 fonts using 56238311 bytes
  86i,17n,115p,1194b,2218s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/texlive/texdir/texmf-dist/fonts/truetype/public/dejavu/DejaVuSans.ttf></op
 t/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyrepagella-bold.o
@@ -4720,10 +4720,10 @@ otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyrecursor
 -bold.otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyre
 pagella-regular.otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gy
 re/texgyrecursor-regular.otf>
-Output written on la.pdf (247 pages, 9409249 bytes).
+Output written on la.pdf (247 pages, 9410436 bytes).
 
-PDF statistics: 3159 PDF objects out of 3580 (max. 8388607)
- 2841 compressed objects within 29 object streams
- 1188 named destinations out of 1200 (max. 1048576)
+PDF statistics: 3161 PDF objects out of 3580 (max. 8388607)
+ 2843 compressed objects within 29 object streams
+ 1189 named destinations out of 1200 (max. 1048576)
  809 words of extra memory for PDF output out of 10000 (max. 100000000)
 
