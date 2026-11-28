@@ -3198,7 +3198,7 @@ ami éppen az $A$ együttható mátrixszú inhomogén lineáris egyenletrendszer
       \[x=0,y=0,z=0\]
 	  feladattal, amelynek nyilvánvalóan csak a zéró vektor a megoldása.
 	\item
-	      Tekintsük a következő feladatot:
+        Tekintsük a következő feladatot:\label{ex:hsle}
 	      \[
 		      \begin{array}{rl}
 			      x_1+3x_2+4x_3+5x_4-x_5=  & 0 \\
@@ -4857,6 +4857,165 @@ az utolsó táblázatban a nem csupa zérus sorok száma mindig azonos, mégpedi
     Ezt kellett belátni, hiszen ekkor a rang $m-s$, amíg a defektus $s$,
     ergo a rang és a defektus összege az oszlopok száma.
 \end{proof}
+
+\subsection{Homogén lineáris egyenletrendszer megoldásának felírása}
+    Ezen a pontos érdemes újra gondolni a homogén lineáris egyenletrendszer megoldására tanult algoritmust.
+    Azt kell látnunk, hogy némi gyakorlat után az utolsó eliminációs táblázatból könnyen leolvasható a 
+    megoldás altér egy bázisa, hiszen a rangdefektus tétel értelmében a rang már meghatározza a magtér
+    dimenzió számát.
+
+    Tekintsük a \pageref{ex:hsle}. oldalon korábban már tárgyalt $Ax=0$ homogén lineáris egyenletrendszert, 
+ahol
+        \(A
+        =
+        \begin{pmatrix}
+        1 & 3   & 4   & 5   & -1  \\
+        2 & 1   & -1  & 4   & -5  \\
+		2 & 1   & 3   & 0   & 3   \\
+		3 & 1   & 4   & -1  & 5 
+        \end{pmatrix}.
+        \)
+        Cseréljünk be a mátrix oszlopaiból annyi elemet az $\mathbb{R}^4$ vektortér
+        \(\left\{ 
+        e_1=\begin{pmatrix}1\\0\\0\\0\end{pmatrix},
+        e_1=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},
+        e_1=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},
+        e_4=\begin{pmatrix}0\\0\\0\\1\end{pmatrix}
+        \right\}
+        \)
+        bázisába amennyit csak tudunk:
+	      \begin{multline*}
+		      \begin{array}{r|rrrrr}
+			       & a_1       & a_2 & a_3 & a_4 & a_5 \\
+			      \hline
+			    e_1& \boxed{1} & 3   & 4   & 5   & -1  \\
+			    e_2& -2        & 1   & -1  & 4   & -5  \\
+			    e_3& 2         & 1   & 3   & 0   & 3   \\
+			    e_4& 3         & 1   & 4   & -1  & 5   \\
+			      \hline
+			       & \delta    & 3   & 4   & 5   & -1
+		      \end{array}
+		      \implies
+		      \begin{array}{r|rrrr}
+			          & a_2       & a_3 & a_4 & a_5 \\
+			      \hline
+			      a_1 &  3         & 4   & 5   & -1  \\
+			      e_2 &  \boxed{7} & 7   & 14  & -7  \\
+			      e_3 &  -5        & -5  & -10 & 5   \\
+			      e_4 &  -8        & -8  & -16 & 8   \\
+			      \hline
+			          & \delta    & 1   & 2   & -1
+		      \end{array}
+		      \implies
+		      \begin{array}{r|rrr}
+			          & a_3 & a_4 & a_5 \\
+			      \hline
+			      a_1 & 1   & -1  & 2   \\
+			      a_2 & 1   & 2   & -1  \\
+			      e_3 & 0   & 0   & 0   \\
+			      e_4 & 0   & 0   & 0 \\
+			      \hline
+			          &     &     & 
+		      \end{array}
+	      \end{multline*}
+          Az oszloptér eredeti generátorrendszere 
+          \(
+          \left\{ a_1,a_2,a_3,a_4,a_5 \right\},
+          \)
+          de a három utolsó vektor kifejezhető mint az első két vektor lineáris kombinációja,
+          ezért 
+          \(
+          \left\{ a_1,a_2 \right\}
+          \)
+          az oszloptér egy generátorrendszere. 
+          Viszont az $\left\{ a_1,a_2 \right\}$ vektorrendszer része az 
+          $\left\{ a_1,a_2,e_3,e_4,e_5 \right\}$ bázisnak, ezért lineárisan független is.
+          Kaptuk tehát, hogy $\left\{ a_1,a_2 \right\}$ az oszloptér egy bázisa, 
+          ergo az $A$ rangja $2$, és az $A$ defektusa $3$. 
+          Tudjuk tehát, hogy $\ker A$ bázisai $3$ vektorból állnak.
+
+          Mivel $n$ dimenziós tér $n$ elemű lineárisan független rendszere bázis,
+          ezért a feladat innen csak annyi, 
+          hogy találjunk $\ker A$-ban három elemű lineárisan független rendszert.
+          Az utolsó táblázat szerint 
+              \begin{eqnarray*}
+                  a_3&=& a_1+a_2\\
+                  a_4&=& -a_1+2a_2\\
+                  a_5&=& 2a_1-a_2
+              \end{eqnarray*}
+          Ha $A$ összes oszlopának zérust eredményező lineárisan kombinációját keressük, akkor
+          \[
+          \begin{array}{rrrrrrrrrrrl}
+                (-1)a_1 &+& (-1)a_2 &+&  a_3 &+& 0a_4 &+& 0a_5 &=& 0\\
+                   1a_1 &+& (-2)a_2 &+& 0a_3 &+&  a_4 &+& 0a_5 &=& 0\\
+                (-2)a_1 &+& a_2     &+& 0a_3 &+& 0a_3 &+&  a_5 &=& 0
+          \end{array}
+          \]
+
+          Innen az egyes sorok együtthatóit leolvasva kapunk $\ker A$-ban három vektort.
+          Most e 3 vektorból mint oszlopokbó képzett $3\times 5$ mátrixra figyeljünk!
+	      \[
+		      \begin{pmatrix}
+			      -1 & 1  & -2 \\
+			      -1 & -2 & 1  \\
+			      1  & 0  & 0  \\
+			      0  & 1  & 0  \\
+			      0  & 0  & 1
+		      \end{pmatrix}
+          \]
+          Mivel $\{a_1,a_2\}$ az oszloptér bázisa, ezért $a_3$ kifejezésében az $a_4$ és az $a_5$
+          szorzója zérus. Ugyanígy az $a_4$ felírásában $a_3$ és $a_5$ együtthatója zérus, míg az $a_5$
+          felírásában a bázisba be nem vitt $a_3,a_4$ csak zérus együtthatókkal lehetséges.
+          Ez azt jelenti, hogy a $\ker A$ fenti három vektorát mint oszlopokat egymásmellé írva
+          a $3\times 3$ méretű identitás mátrix sorainak egy permutációját kell megtalálnunk a sorok
+          közt. Ezek szerint a 3 oszlop lineárisan független rendszere a 3 dimenziós $\ker A$ altérnek,
+          ergo bázisa is.
+          Evvel megtaláltuk $\ker A$ bázisát, 
+          ami azt jelenti, hogy $x_1,x_2,x_3,x_4,x_5$ akkor és csak akkor 
+          megoldása a homogén lineáris egyenletrendszernek, ha 
+	      \[
+		      \begin{pmatrix}
+			      x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5
+		      \end{pmatrix}
+		      \in
+              \col
+		      \begin{pmatrix}
+			      -1 & 1  & -2 \\
+			      -1 & -2 & 1  \\
+			      1  & 0  & 0  \\
+			      0  & 1  & 0  \\
+			      0  & 0  & 1
+		      \end{pmatrix}
+              =
+		      \left\{ s
+		      \begin{pmatrix}
+			      -1 \\-1\\1\\0\\0
+		      \end{pmatrix}
+		      +
+		      r
+		      \begin{pmatrix}
+			      1 \\-2\\0\\1\\0
+		      \end{pmatrix}
+		      +
+		      t
+		      \begin{pmatrix}
+			      -2 \\1\\0\\0\\1
+		      \end{pmatrix}
+		      :s,r,t\in\mathbb{R}
+		      \right\}.
+	      \]
+	      A szabad változók száma tehát $3$.
+          
+          A fentieket általánosan újra gondolva egy $n\times m$ együttható mátrixra:
+          Ha a mátrix rangja $r$, akkor a defektus, azaz $s=m-r$ a mátrix azon oszlopainak 
+          száma, amik nem kerültek a bázisba a megoldás során.
+          Ezen oszlopokból kapunk egy-egy megoldást vektort, 
+          ezeket egymásmellé téve jutunk egy $n\times s$ méretú mátrixhoz, 
+          amelynek sorai közt az $s\times s$ méretű identitás mátrix sorai vannak esetleg 
+          elszórtan. Így viszont legalább $s$ darab független vektornak kell az oszlopok közt lenni.
+          No de $s$ oszlop van, ezért az oszlopok rendszere lineárisan független is.
+          Viszont $\ker A$ éppen $s$ dimenziós, így a rendszer egy bázisa $\ker A$-nak.
+          Az is nyilvánvaló, hogy az egyenletrendszer szabadságfoka az együttható mátrix defeketusa.
 \chapter{Koordinátázás}
 \scwords A koordináta-tér fogalmát vezetjük be.
 Látni fogjuk, hogy véges dimenziós vektortérre ,,lényegében'' az egyetlen példa,
@@ -7316,7 +7475,7 @@ hogy minden nem csak a $\left\{ 0 \right\}$ elemet tartalmazó ideálnak
 van egyetlen legkisebb fokú és normált eleme,
 ami egyben az ideál generáló eleme is.
 
-\section{Kis minimálpolinom}
+\section{A lokális minimálpolinom}
 \begin{proposition}
 	Legyen $A\in L\left( V \right)$ a $V$ véges dimenziós vektortér egy lineáris transzformációja,
 	és legyen $v\in V$ egy rögzített vektor.
@@ -7375,19 +7534,20 @@ $p\left( A \right)v=(cI)v=cv\neq 0$.
 	van tehát egyetlen normált polinomja $J_{A,v}$-nek, amely generálja $J_{A,v}$-t.
 	Ez a $J_{A,v}$ legkisebb fokú, normált polinomja.
 	Ezt a polinomot nevezzük az $A$ transzformáció $v$ ponthoz tartozó
-    \emph{kis minimálpolinomjának}\index{kis minimálpolinom}\label{def:kisminimal}.
+    \emph{lokális minimálpolinomjának}\index{lokális minimálpolinom}\label{def:kisminimal},
+    néha \emph{kis mininimálpolinomjának}\index{kis minimálpolinom}.
 \end{definition}
 
 \begin{proposition}
     Az  $n\left( t \right)\in\mathbb{F}[t]$  
-    polinom pontosan akkor az $A$ transzformáció $v$ vektorhoz tartozó kis minimálpolinomja, ha
+    polinom pontosan akkor az $A$ transzformáció $v$ vektorhoz tartozó lokális minimálpolinomja, ha
 	\begin{enumerate}
 		\item $n$ normált polinom,
 		\item $n\left( A \right)v=0$,
 		\item ha $p\in\mathbb{F}\left[ t \right], p\neq 0$, amelyre
 		      $p\left( A \right)v=0$, akkor $n|p$.
 	\end{enumerate}
-	A kis minimálpolinom foka legfeljebb a tér dimenziója.
+	A lokális minimálpolinom foka legfeljebb a tér dimenziója.
 \end{proposition}
 \begin{proof}
 	Definíció szerint $n$ azon $p$ polinomok közül,
@@ -7401,17 +7561,17 @@ $p\left( A \right)v=(cI)v=cv\neq 0$.
 \begin{proposition}
 	Legyen $v\neq 0$ és tegyük fel, hogy $p\left( A \right)v=0$ valamely normált,
 	irreducibilis $p$ polinomra.
-	Ekkor $p$ a $v$ vektorhoz tartozó kis minimálpolinom.
+	Ekkor $p$ a $v$ vektorhoz tartozó lokális minimálpolinom.
 \end{proposition}
 \begin{proof}
-    Legyen $n$ a szóban forgó kis minimálpolinom.
+    Legyen $n$ a szóban forgó lokális minimálpolinom.
     Tudjuk, hogy $n|p$, ergo létezik $h$ polinom, amelyre $p=nh$.
     No de, $p$ iredducibilis és $\deg n\geq 1 (v\neq 0 !)$, ezért $h$ csak konstans lehet.
     Mivel $p$ is $n$ is normált, ezért e konstans csak 1 lehet.
     Ezt kellett belátni. 
 \end{proof}
 
-A következő állítás módszert ad a kis minimálpolinom meghatározására,
+A következő állítás módszert ad a lokális minimálpolinom meghatározására,
 amely mindig használható.
 \begin{proposition}
 	Legyen $A\in L\left( V \right)$ és $v\neq 0.$
@@ -7428,13 +7588,13 @@ amely mindig használható.
     Ekkor
     \begin{enumerate}
         \item 
-	    Az $A$ operátor ezen $v$ vektorhoz tartozó kis minimálpolinomja
+	    Az $A$ operátor ezen $v$ vektorhoz tartozó lokális minimálpolinomja
     	\[
 	    	n\left( t \right)=
             t^k+\alpha_{k-1}t^{k-1}+\cdots+\alpha_1t+\alpha_0.
     	\]
         \item
-        A $v$-hez tartozó kis minimálpolinom foka megegyezik a $v$-t tartalmazó legszűkebb invariáns altér dimenziójával, azaz 
+        A $v$-hez tartozó lokális minimálpolinom foka megegyezik a $v$-t tartalmazó legszűkebb invariáns altér dimenziójával, azaz 
         \[
             \deg n=\dim\left( \lin\left( v;A \right) \right).
         \]
@@ -7472,8 +7632,8 @@ amely mindig használható.
         V=
         V_1\oplus\ldots\oplus V_s.
     \]
-    Ha minden \(i\)-re az \(x_i\in V_i\) vektorhoz tartozó kis minimálpolinom \(p_i\),
-    akkor az \(x=\sum_{i=1}^sx_i\) vektorhoz tartozó kis minimálpolinom a 
+    Ha minden \(i\)-re az \(x_i\in V_i\) vektorhoz tartozó lokális minimálpolinom \(p_i\),
+    akkor az \(x=\sum_{i=1}^sx_i\) vektorhoz tartozó lokális minimálpolinom a 
     \(p_1,\ldots,p_s\) polinomok legkisebb közös többszöröse.
 \end{proposition}
 \begin{proof}
@@ -7511,7 +7671,7 @@ amely mindig használható.
     Megmutattuk tehát, hogy a fenti két polinomrendszer azonos.
     
     Már csak arra kell emlékeznünk, hogy a legkisebb közös többszörös a baloldali ideál egyetlen normált legkisebb fokú tagja,
-    míg az \(x\) vektorhoz tartozó kis minimálpolinom a jobboldali ideál egyetlen normált legkisebb fokú tagja.
+    míg az \(x\) vektorhoz tartozó lokális minimálpolinom a jobboldali ideál egyetlen normált legkisebb fokú tagja.
 \end{proof}
 \subsubsection{Illusztráció}\label{se:kisminimalillusztracio}
 Legyen $\left\{ u_1,u_2,u_3 \right\}$ bázisa a $\mathbb{C}$ komplex számtest feletti $V$ vektortérnek.
@@ -7523,7 +7683,7 @@ Az $A\in L\left( V \right)$ lineáris transzformációra
     \left( \alpha-\beta+\gamma \right)u_2+
     \left( -\alpha+3\beta+\gamma \right)u_3.
 \]
-Írjuk fel az $u_3$ vektorhoz tartozó kis minimálpolinomot.
+Írjuk fel az $u_3$ vektorhoz tartozó lokális minimálpolinomot.
 
 Világos, hogy $A$ mátrixa a megadott bázisban
 \[
@@ -7573,7 +7733,7 @@ még lineárisan független, de
 \(
 A^3u_3-3Au_3-2u_3=0.
 \)
-Ezek szerint az $u_3$ vektorhoz tartozó kis minimálpolinom:
+Ezek szerint az $u_3$ vektorhoz tartozó lokális minimálpolinom:
 \(
 n\left( t \right)=t^3-3t-2,
 \)
@@ -7592,16 +7752,16 @@ Alkalmazhatjuk \aazt{\pageref{ar:elsomegjelenes}}. lapon felírt mátrixot erre 
         2&0&0
     \end{pmatrix}.
 \]
-Azt érdemes látni, hogy ebben a mátrixban az első oszlopban találjuk a $v_3$ vektorhoz tartozó kis minimálpolinom együtthatóinak ellentetjét
+Azt érdemes látni, hogy ebben a mátrixban az első oszlopban találjuk a $v_3$ vektorhoz tartozó lokális minimálpolinom együtthatóinak ellentetjét
 a $k-1$-ediktől kezdve sorban lefelé (a $k$ adik a legmagasabb fokú együttható mindig 1.)
 A mátrix szuper diagonálisában csupa 1-es szerepel, és az összes többi tag zérus. 
 Az ilyen mátrixoknak központi szerepe van, amint azt később látni fogjuk.
 
-Első alkalmazásként megmutatjuk, hogy minden normált polinom lehet kis minimálpolinom.
+Első alkalmazásként megmutatjuk, hogy minden normált polinom lehet lokális minimálpolinom.
 \begin{proposition}\label{pr:polinom-kis-minimalpolinom}
     Legyen $p\left( t \right)\in\mathbb{F}\left[ t \right]$ egy tetszőleges normált $k$-ad fokú polinom, ahol $k\geq 1$.
     Ekkor tetszőleges $V$ éppen $k$ dimenziós vektortér tetszőleges $v\in V$, $v\neq 0$ vektorához van olyan $A\in L\left( V \right)$
-    lineáris transzformáció, amelyre a $v$-hez tartozó kis minimálpolinom éppen $p$.
+    lineáris transzformáció, amelyre a $v$-hez tartozó lokális minimálpolinom éppen $p$.
 \end{proposition}
 \begin{proof}
     Jelölje 
@@ -7639,7 +7799,7 @@ Első alkalmazásként megmutatjuk, hogy minden normált polinom lehet kis minim
         \sum_{j=0}^{k-1}-\alpha_jA^jv_0,
     \]
     ami pont azt jelenti, hogy $p(A)v_0=0$, 
-    ezért valóban $p\left( t \right)$ a $v$-hez tartozó kis minimálpolinom.
+    ezért valóban $p\left( t \right)$ a $v$-hez tartozó lokális minimálpolinom.
 \end{proof}
 Vegyük észre, hogy a fenti bizonyításban
 $V$ éppen $k$ dimenziós, így csak $\lin\left( v_1;A \right)=V$ lehetséges.
@@ -7649,7 +7809,7 @@ hiszen $\left\{ v_1,Av_1,\ldots,A^{k-1}v_1 \right\}$ vektorrendszer még lineár
 
 Ez vezet a minimálpolinom fogalmához.
 
-\section{Minimálpolinom}
+\section{A minimálpolinom}
 \begin{proposition}
 	Legyen $A\in L\left( V \right)$ a $V$ véges dimenziós vektortér egy lineáris transzformációja.
 	Tekintsük az
@@ -7742,9 +7902,9 @@ tehát legalább egydimenziós tér egy lineáris transzformációjának a minim
     Mivel $p$ is $m$ is normált, ezért e konstans csak 1 lehet.
     Így $p=m$.
 \end{proof}
-Ha összevetjük a fenti állítást az irreducibilis kis minimálpolinomra vonatkozó hasonló állítással,
+Ha összevetjük a fenti állítást az irreducibilis lokális minimálpolinomra vonatkozó hasonló állítással,
 akkor azt kapjuk, hogy olyan normált, irreducibilis $p$ polinomra, 
-amelyre $p\left( A \right)=0$, tetszőleges $v\neq 0$ vektorhoz tartozó $p_v$ kis minimál polinomok azonosak
+amelyre $p\left( A \right)=0$, tetszőleges $v\neq 0$ vektorhoz tartozó $p_v$ lokális minimál polinomok azonosak
 és ez a polinom egyben a transzformáció minimálpolinomja is.
 
 Ezek szerint, ha a minimálpolinom irreducibilis, akkor fokszáma legfeljebb a tér dimenziója. 
@@ -7777,20 +7937,20 @@ A következő állítás módszert ad a minimálpolinom meghatározására.
 	Azt láttuk tehát, hogy $m$ a legalcsonyabb fokú nem zérus eleme $J_{A}$-nek,
 	tehát az $m$ polinom generálja a főideált.\index{főideál}
 \end{proof}
-A minimálpolinom algoritmikus meghatározásához a kis minimálpolinomok is használhatók.
+A minimálpolinom algoritmikus meghatározásához a lokális minimálpolinomok is használhatók.
 \begin{proposition}
-    \index{kis minimálpolinom}\label{pr:lkkt-minimalpolinom}
+    \index{lokális minimálpolinom}\label{pr:lkkt-minimalpolinom}
 	Legyen az $A\in L\left( V \right)$ lineáris transzformáció minimálpolinomja $m$.
 	Tegyük fel, hogy az $\left\{ e_1,\ldots,e_n \right\}$ egy bázisa $V$-nek,
-	és $p_1,\ldots,p_n$ rendre a bázis elemekhez tartozó kis minimálpolinomok.
+	és $p_1,\ldots,p_n$ rendre a bázis elemekhez tartozó lokális minimálpolinomok.
 	Ekkor a $p_1,\ldots,p_n$ polinomok legkisebb közös többszöröse az $m$ minimálpolinom.
 	\index{legkisebb közös többszörös}
 \end{proposition}
 \begin{proof}
-	Tetszőleges $v\in V$ mellett, ha $p_v$ a kis minimálpolinom,
+	Tetszőleges $v\in V$ mellett, ha $p_v$ a lokális minimálpolinom,
 	akkor $p_v|m$, hiszen $m\left( A \right)$ a konstans zérus transzformáció.
-	Emiatt $m$ egy közös többszöröse a $p_j$ kis minimálpolinomoknak.
-	Most tegyük fel, hogy egy $p$ polinom többszöröse a $p_j$ kis minimálpolinomoknak.
+	Emiatt $m$ egy közös többszöröse a $p_j$ lokális minimálpolinomoknak.
+	Most tegyük fel, hogy egy $p$ polinom többszöröse a $p_j$ lokális minimálpolinomoknak.
 	Világos, hogy minden $j$ mellett
 	\[
 		p\left( A \right)e_j
@@ -7804,7 +7964,7 @@ A minimálpolinom algoritmikus meghatározásához a kis minimálpolinomok is ha
 	Mivel egy lineáris transzformáció egy bázison egyértelműen meghatározott, ezért
 	$p\left( A \right)=0$.
 	Ekkor persze $m|p$,
-	azaz $m$ valóban  a kis minimálpolinomok legkisebb közös többszöröse.
+	azaz $m$ valóban  a lokális minimálpolinomok legkisebb közös többszöröse.
 \end{proof}
 \begin{proof}[Egy másik bizonyítás]\index{főideál}
 	Mivel a $p\left( A \right)$ lineáris transzformáció a bázison egyértelműen meghatározott,
@@ -7836,8 +7996,8 @@ A minimálpolinom algoritmikus meghatározásához a kis minimálpolinomok is ha
         -1&3&1
     \end{pmatrix}.
 \]
-Láttuk, hogy az $u_3$ bázisvektorhoz tartozó kis minimálpolinom $t^3-3t-2$.
-Az is világos, hogy az $u_3$ vektort tartalmazó legszűkebb invariáns altér dimenziója a kis minimálpolinom foka, 
+Láttuk, hogy az $u_3$ bázisvektorhoz tartozó lokális minimálpolinom $t^3-3t-2$.
+Az is világos, hogy az $u_3$ vektort tartalmazó legszűkebb invariáns altér dimenziója a lokális minimálpolinom foka, 
 ergo 3.
 Így $\lin\left( u_3;A \right)=V$, tehát $A^3-3A-2I=0$.
 Azt is meggondoltuk, hogy $3$-nál alacsonyabb fokú normált polinom nincs, ami $u_3$ vektort zérusra viszi,
@@ -7845,7 +8005,7 @@ azaz $m\left( t \right)=t^{3}-3t-2$ az $A$ minimálpolinomja.
 
 Persze itt a szerencsénk, hogy $u_3$ tartalmazó legszűkebb invariáns altér az egész vektortér.
 Ha ezt nem használjuk, 
-akkor \aaz{pr:lkkt-minimalpolinom}. állítás eliminációs algoritmusát alkalmazhatjuk a bázis elemekhez tartozó kis minimálpolinomok felírására, 
+akkor \aaz{pr:lkkt-minimalpolinom}. állítás eliminációs algoritmusát alkalmazhatjuk a bázis elemekhez tartozó lokális minimálpolinomok felírására, 
 majd ezek legkisebb közös többszöröseként kapjuk a transzformáció minimálpolinomját.
 \[
 		\begin{array}{r|cc}
@@ -7915,20 +8075,20 @@ Persze ilyen polinom csak egy van az
 \]
 Egy kicsi szerencsénk mégis volt a fenti eljárásban, 
 hiszen már a második bázisvektor után kiderült a minimálpolinom. 
-Általában csak azt tudjuk, hogy a kis minimálpolinomok legkisebb közös többszöröse a minimálpolinom.
+Általában csak azt tudjuk, hogy a lokális minimálpolinomok legkisebb közös többszöröse a minimálpolinom.
 Ez a mi konkrét esetünkben azt jelenti, 
 hogy az $m(t)$ minimálpolinom a $p_1(t)=\left( t+1 \right)^2$, 
 a $p_2\left( t \right)=(t+1)(t-2)$ és a $p_3(t)=t^3-3t-2=\left( t+1 \right)^2\left( t-2 \right)$ polinomok legkisebb közös többszöröse, ami most nyilvánvaló módon teljesül.
 
-Hasonlóan mint a kis minimálpolinom esetében, most is igaz, hogy minden normált polinom egy minimálpolinom.
+Hasonlóan mint a lokális minimálpolinom esetében, most is igaz, hogy minden normált polinom egy minimálpolinom.
 Ez \aaz{pr:polinom-kis-minimalpolinom}. állítás kiterjesztése. 
 Csak azt kell még észrevennünk $A|_{\lin\left( v;A \right)}$ transzformáció minimálpolinomja éppen a $v$-hez tartozó
-kis minimálpolinom.
+lokális minimálpolinom.
 \begin{proposition}\label{pr:polinom-minimalpolinom}
     Legyen $m\left( t \right)\in\mathbb{F}\left[ t \right]$ egy tetszőleges normált $k$-ad fokú polinom, ahol $k\geq 1$.
     Ekkor tetszőleges $V$ éppen $k$ dimenziós vektortér tetszőleges $v\in V$, $v\neq 0$ vektorához van olyan $A\in L\left( V \right)$
     lineáris transzformáció, 
-    amelyre a $v$-hez tartozó kis minimálpolinom éppen $m$.
+    amelyre a $v$-hez tartozó lokális minimálpolinom éppen $m$.
     Így $\lin\left( v;A \right)$ is $k$-dimenziós, ezért $m$ a minimálpolinomja is az $A$-nak.
 \end{proposition}
 \section{Sajátvektorok és diagonalizálhatóság}\index{sajátvektor}\index{diagonalizálhatóság}
@@ -7952,13 +8112,13 @@ kis minimálpolinom.
 	Legyen $A\in L\left( V \right)$ lineáris transzformációja a $V$ véges dimenziós
 	vektortérnek, és $\lambda\in\mathbb{F}$ egy szám, valamint $m$ az $A$ minimálpolinomja.
 	Az alábbi feltevések ekvivalensek:
-	\index{kis minimálpolinom}
+	\index{lokális minimálpolinom}
 	\begin{enumerate}
 		\item $\lambda$ sajátértéke $A$-nak,
 		\item $\ker (A-\lambda I)\neq \left\{ 0 \right\}$,
 		\item $A-\lambda I$ szinguláris,
 		\item létezik $v\in V$,
-		      amelyre a $v$-hez tartozó kis minimálpolinomja $A$-nak $p_v(t)=t-\lambda$.
+		      amelyre a $v$-hez tartozó lokális minimálpolinomja $A$-nak $p_v(t)=t-\lambda$.
 		\item $t-\lambda|m\left( t \right)$,
 		\item $m\left( \lambda \right)=0.$\qedhere
 	\end{enumerate}
@@ -8465,12 +8625,12 @@ tovább bővítsük, a minimálpolinom szerepének hangsúlyozásával.
 	ezért a fenti polinom a legalacsonyabb fokú normált polinom,
 	amelynek gyöke $A$.
 	\footnote{
-		Egy másik érv: $t-\lambda_j$ a $\lambda_j$ sajátértékhez tartozó sajátvektor kis minimálpolinomja.
+		Egy másik érv: $t-\lambda_j$ a $\lambda_j$ sajátértékhez tartozó sajátvektor lokális minimálpolinomja.
 		Mivel a sajátvektorok egy bázist alkotnak,
 		ezért ezen polinomok legkisebb közös többszöröse a minimálpolinom.
 		Persze $\dim(V)$ darab elsőfokú normált polinom legkisebb közös többszöröse,
 		ezek közül a különbözők szorzata.
-		\index{kis minimálpolinom}
+		\index{lokális minimálpolinom}
 	}
 
 	Megfordítva,
@@ -8561,8 +8721,8 @@ A fenti gondolaton alapul a \emph{Jordan-normálalak}\index{Jordan-normálalak} 
 	\end{enumerate}
 \end{proposition}
 \begin{proof}[Bizonyítás (1.)]
-	\index{kis minimálpolinom}
-	Legyen adott $v\neq 0$ vektor mellett $p_v$ a $v$-hez tartozó kis minimálpolinom.
+	\index{lokális minimálpolinom}
+	Legyen adott $v\neq 0$ vektor mellett $p_v$ a $v$-hez tartozó lokális minimálpolinom.
 	Mivel $m\left( A \right)v=0$, ezért $p_v|m$.
 	No de, $m$ irreducibilis, ezért $m=p_v$.
 	Ekkor viszont
@@ -8807,7 +8967,7 @@ A konklúzió szerint ekkor a $V$ vektortér is előáll mint egy vagy két dime
 	\end{pmatrix}.
 	\)
 	Ha a sajátvektorokat keressük látjuk, hogy nincs valós sajátérték.
-	Keressük tehát a minimálpolinomot a bázis egyes elemeihez tartozó kis minimálpolinomok
+	Keressük tehát a minimálpolinomot a bázis egyes elemeihez tartozó lokális minimálpolinomok
 	meghatározásával.
 	\[
 		\begin{array}{r|cc}
@@ -9001,8 +9161,8 @@ hogy a minimálpolinom fokszáma nem lehet a tér dimenziójánál magasabb.
 
 Két egymástól független igazolást is adunk.
 Az első mutatja jobban a probléma igazi okát,
-nevezetesen, hogy a minimálpolinom is csak egy kis minimálpolinom.\footnote{Ennek észrevételéért külön köszönettel tartozom a jelenleg negyedéves hallgatónak, Tóth Dániel Istvánnak!}
-Már pedig az csak a Steinitz-lemma, hogy a kis minimálpolinom fokszáma,
+nevezetesen, hogy a minimálpolinom is csak egy lokális minimálpolinom.\footnote{Ennek észrevételéért külön köszönettel tartozom a jelenleg negyedéves hallgatónak, Tóth Dániel Istvánnak!}
+Már pedig az csak a Steinitz-lemma, hogy a lokális minimálpolinom fokszáma,
 amely egybeesik egy lineárisan független vektorrendszer elemszámával,
 legfeljebb a tér dimenziója.
 
@@ -9022,7 +9182,7 @@ Ennek segítségével becslést tudunk adni a tér dimenziójára.
 
 \begin{proposition}
     Egy végesen generált vektortér tetszőleges lineáris operátorának a minimálpolinomja egybeesik az egyik
-    vektorhoz tartozó kis minimálpolinommal.
+    vektorhoz tartozó lokális minimálpolinommal.
 \end{proposition}
 \begin{proof}
     Nézzük először azt az esetet, 
@@ -9030,7 +9190,7 @@ Ennek segítségével becslést tudunk adni a tér dimenziójára.
     Jelölje $A\in L\left( V \right)$ a transzformációt, 
     és \(p^m\) annak minimálpolinomját.
     Az \(m=1\) esetben láttuk, 
-    hogy tetszőleges nem zérus vektor kis minimálpolinomja is \(p\).
+    hogy tetszőleges nem zérus vektor lokális minimálpolinomja is \(p\).
 
     Az \(m>1\) feltétel mellett újra vezessük be a \(B=p\left( A \right)\) jelölést.
     Világos, hogy \(B^m=0\), de \(B^{m-1}\neq 0\), 
@@ -9038,12 +9198,12 @@ Ennek segítségével becslést tudunk adni a tér dimenziójára.
     Létezik tehát \(v\in V\), amelyre \(B^{m-1}v\neq 0\).
     Persze ez az összes \(m\)-nél kisebb számra is igaz,
     ergo \(p(A)^{k}v\neq 0\) minden \(k=0,\dots,m-1\) mellett.
-    Jelölje egy pillanatra \(q\) a \(v\) vektor kis minimálpolinomját.
+    Jelölje egy pillanatra \(q\) a \(v\) vektor lokális minimálpolinomját.
     Világos, hogy \(q|p^m\), hiszen \(p^m\) a minimálpolinom.
     No de \(p\) irreducibilis, ezért \aaz{pr:polfactunicitas}.~polinom faktorizációs tétel egyértelműsége szerint,
     \(p^m\)-nek csak \(p^k\) alakú osztója lehet valamely \(k=0,1,\dots,m\) mellett.
     Éppen az imént láttuk, hogy ez csak \(k=m\) esetben lehetséges,
-    tehát a \(v\) vektorhoz tartozó \(q\) kis minimálpolinomra \(q=p^m\).
+    tehát a \(v\) vektorhoz tartozó \(q\) lokális minimálpolinomra \(q=p^m\).
     
 
 	Legyen most az \(A\) minimálpolinomja 
@@ -9069,15 +9229,15 @@ Ennek segítségével becslést tudunk adni a tér dimenziójára.
 	\]
 	Az $A|_{\ker p_i^{m_i}\left( A \right)}$ minimálpolinomja $p_i^{m_i}\left( t \right)$, 
     így minden egyes $i$ index mellett van egy \(x_i\in\ker p_i^{m_i}\left( A \right)\) vektor,
-    amelynek kis minimálpolinomja éppen \(p_i^{m_i}\).
+    amelynek lokális minimálpolinomja éppen \(p_i^{m_i}\).
     Jelölje \(x=\sum_{i=1}^rx_i\).
     Tudjuk, -- \ref{pr:osszegkismp}. --
-    hogy az \(x\) vektorhoz tartozó kis minimálpolinom a \(p_1^{m_1},\cdots,p_r^{m_r}\)
-    kis minimálpolinomok legkisebb közös többszöröse.
+    hogy az \(x\) vektorhoz tartozó lokális minimálpolinom a \(p_1^{m_1},\cdots,p_r^{m_r}\)
+    lokális minimálpolinomok legkisebb közös többszöröse.
     No de, ezen polinomok páronként különböző, normált, irreducibilis polinomoknak hatványai, 
     ezért ezek legkisebb közös többszöröse éppen a szorzatuk, azaz \(m\).
     Azt mutattuk meg tehát,
-    hogy az \(x\) vektorhoz tartozó kis minimálpolinom, 
+    hogy az \(x\) vektorhoz tartozó lokális minimálpolinom, 
     és az \(A\) lineáris transzformáció minimálpolinomja azonosak.
 \end{proof}
 
@@ -9312,13 +9472,13 @@ Az első észrevétel adja a negatív választ.
 	Legyen $p\left( t \right)=t^m$.
 	Ekkor $p\in J_B$, így a minimálpolinom $p$ osztója.
     Másrészt \aaz{th:fgtlen}. állítás szerint van a térnek olyan vektora,
-	amelyhez tartalmazó kis minimálpolinom is $p$.
+	amelyhez tartalmazó lokális minimálpolinom is $p$.
 	Így $p$ osztója a minimálpolinomnak, ergo azonos vele.
 
 	Megfordítva, ha $m\left( t \right)=t^m$ a minimálpolinomja $B$-nek,
 	akkor $B^m=0$ és ez $m$-nél kisebb kitevőre nem teljesülhet.
 	Ez éppen azt jelenti, hogy $B$ transzformáció $m$-ed rendben nilpotens.
-	\index{kis minimálpolinom}
+	\index{lokális minimálpolinom}
 \end{proof}
 
 \section{Nilpotens operátorok redukálása}
@@ -9846,7 +10006,7 @@ Az $u_1$ bázis elemhez
 	\end{array}.
 \]
 Mivel az első négy oszlop lineárisan független,
-ezért az $u_1$-hez tartozó kis minimálpolinom $p_1=t^4.$
+ezért az $u_1$-hez tartozó lokális minimálpolinom $p_1=t^4.$
 Mivel tudjuk, hogy a minimálpolinom legfeljebb 4-ed fokú, és
 $p_1$ osztja, ezért csak $m\left( t \right)=t^4$ lehetséges,
 ezért $B$ transzformáció 4-ed rendben nilpotens.
@@ -9920,7 +10080,7 @@ A transzformáció mátrixa
 \]
 Az $u_1$-minimálpolinom $p_1\left( t \right)=t$,
 az $u_2$-minimálpolinom $p_2\left( t \right)=t$.
-A harmadik kis minimálpolinomhoz írjuk fel $u_3$ hatványait:
+A harmadik lokális minimálpolinomhoz írjuk fel $u_3$ hatványait:
 \[
 	\begin{array}{c|cccc}
 		    & u_3 & Bu_3 & B^2u_3 \\
@@ -11956,7 +12116,7 @@ A Cayley\,--\,Hamilton-tétel nem függ sem az algebra alaptételétől, sem a J
 	Tekintsük a $v$ által generált legszűkebb $A$-invariáns alteret, azaz
 	$\lin\left( v;A \right)$-t.
 	Ha ez $n$ dimenziós ($1\leq n\leq m$),
-	és a $v$-hez tartozó kis minimálpolinom\index{kis minimálpolinom}
+	és a $v$-hez tartozó lokális minimálpolinom\index{lokális minimálpolinom}
 	\[
 		p_v\left( t \right)
 		=
@@ -15488,8 +15648,8 @@ Ebből azonnal következik, hogy
 \end{enumerate}
 Látjuk tehát, hogy $m$ a legalacsonyabb fokú normált polinom, melyre
 $m\left( A \right)e_1=0$,
-így az $e_1$ vektorhoz tartozó kis minimálpolinom éppen $m$.
-\index{kis minimálpolinom}
+így az $e_1$ vektorhoz tartozó lokális minimálpolinom éppen $m$.
+\index{lokális minimálpolinom}
 Mivel a tér $n$-dimenziós, ezért $m$ egyben minimálpolinomja is $A$-nak.
 
 Persze egy lineáris transzformációnak egy szám pontosan akkor sajátértéke,
@@ -15743,7 +15903,7 @@ A következő állítás tehát az algebra alaptételének egy ekvivalens megfog
 	\]
 	Ha $u$ nem sajátvektora $A$-nak, akkor a
 	$p\left( t \right)=t^2-\lambda t+\mu$
-	egy nem zérus vektor kis minimálpolinomja,
+	egy nem zérus vektor lokális minimálpolinomja,
 	ezért a $p$ polinom osztója a minimálpolinomnak.
 \end{proof}
 
@@ -16111,7 +16271,7 @@ amely az $\mathbb{R}$ -ben szokásos összeadás és szorzás kiterjesztése.
 
 \chapter{A Frobenius-normálalak}
 
-A kis minimálpolinom fogalmát általánosítjuk.
+A lokális minimálpolinom fogalmát általánosítjuk.
 \begin{definition}[irányító polinom]\index{irányító polinom}
     Legyen $A\in L\left( V \right)$ egy lineáris transzformáció,
     $M\subseteq V$ egy az $A$-ra nézve invariáns altér, 
@@ -16128,8 +16288,8 @@ A kis minimálpolinom fogalmát általánosítjuk.
 \end{definition}
 Világos, hogy ha $M_1\subseteq M_2$ invariáns alterek, akkor $S\left( v;M_1 \right)\subseteq S\left( v;M_2 \right)$, 
 ezért $p_{v;M_2}|p_{v;M_1}$.
-Speciálisan, ha $M=\left\{ 0 \right\}$ triviális altér, akkor $p_{v;\left\{ 0 \right\}}$ egybeesik a $p_{v}$ kis minimálpolinommal.
-Meggondoltuk tehát, hogy minden $M$ invariáns altér mellett a $p_{v;M}$ irányító polinom osztója a $p_v$ kis minimálpolinomnak $p_{v;M}|p_v$, ergo az irányitó polinom is legfeljebb $\dim\left( V \right)$-ed fokú.
+Speciálisan, ha $M=\left\{ 0 \right\}$ triviális altér, akkor $p_{v;\left\{ 0 \right\}}$ egybeesik a $p_{v}$ lokális minimálpolinommal.
+Meggondoltuk tehát, hogy minden $M$ invariáns altér mellett a $p_{v;M}$ irányító polinom osztója a $p_v$ lokális minimálpolinomnak $p_{v;M}|p_v$, ergo az irányitó polinom is legfeljebb $\dim\left( V \right)$-ed fokú.
 Ebből az is nyilvánvaló, hogy ha egy irányító polinomra $p_{v;M}\left( A \right)v=0$ teljesül,
 akkor $p_{v}|p_{v;M}$ is fennáll, 
 tehát a $v$-hez tartozó irányító polinom egybeesik a $v$-hez tartozó kisminimálpolinommal.
@@ -16280,7 +16440,7 @@ akkor már minden más polinomra is fennáll.
             x=f\left( A \right)w.
         \)
         Az irányító polinom definíciója szerint $p_{w,M}|f$.
-        Már láttuk, hogy $p_{w;M}=p_w$, így $f$ voltaképpen a $p_w$ kis minimálpolinom többszöröse, 
+        Már láttuk, hogy $p_{w;M}=p_w$, így $f$ voltaképpen a $p_w$ lokális minimálpolinom többszöröse, 
         ezért $f\left( A \right)w=0$, 
         ergo $x=0$.
 
@@ -16476,8 +16636,8 @@ Ez szolgál a ciklikus felbontási tétel rekurziójának alapjaként.
     \begin{enumerate}
         \item A $w_1,\dots,w_r$ egyike sem zérus;
         \item $V=M_0\oplus\lin\left( w_1;A \right)\oplus\ldots\oplus\lin\left( w_r;A \right)$;
-        \item A $w_1,\dots,w_r$ vektorok kis minimálpolinomjai olyanok, hogy mind osztója az előzőnek, 
-            azaz ha $p_k=p_{w_k}$ a $w_k$ vektorhoz tartozó kis minimálpolinom, 
+        \item A $w_1,\dots,w_r$ vektorok lokális minimálpolinomjai olyanok, hogy mind osztója az előzőnek, 
+            azaz ha $p_k=p_{w_k}$ a $w_k$ vektorhoz tartozó lokális minimálpolinom, 
             akkor minden $k=2,\dots,r$ mellett $p_k|p_{k-1}$.\qedhere
     \end{enumerate}
 \end{proposition}
@@ -16591,7 +16751,7 @@ akkor $s_{\left\{ 0 \right\}}$ éppen az $A$ lineáris transzformáció minimál
 \begin{proposition}
     Legyen $V$ egy véges dimenziós vektortér az $\mathbb{F}$ test felett, $A\in L\left( V \right)$ egy lineáris transzformáció.
     Legyen $M_0\subset V$ egy az $A$-ra nézve invariáns altér, 
-    és legyenek $w_1,\dots,w_r\in V$ vektorok, amelyekre és ezek $p_k$ kis minimálpolinomjaira
+    és legyenek $w_1,\dots,w_r\in V$ vektorok, amelyekre és ezek $p_k$ lokális minimálpolinomjaira
     fenállnak a következők.
     \begin{enumerate}
         \item A $w_1,\dots,w_r$ egyike sem zérus;
@@ -16622,18 +16782,18 @@ akkor $s_{\left\{ 0 \right\}}$ éppen az $A$ lineáris transzformáció minimál
     hiszen a $\lin\left( w_1;A \right)$ egy az $A$ transzformációra nézve invariáns altér.
     Így $s_{M_0}\left( A \right)w_1=0$, amiből már $p_1|s_{M_0}$ is következik.
 \end{proof}
-Ezek szerint megmutattuk, hogy a minimálpolinom mindig valamely vektorhoz tartozó kis minimálpolinom.
-Mitöbb ez a vektor a maximális fokú kis minimálpolinomhoz tartozó vektor.
+Ezek szerint megmutattuk, hogy a minimálpolinom mindig valamely vektorhoz tartozó lokális minimálpolinom.
+Mitöbb ez a vektor a maximális fokú lokális minimálpolinomhoz tartozó vektor.
 Megmutattuk tehát a következőt.
 \begin{proposition}
     Legyen $A\in L\left( V \right)$ egy lineáris transzformáció. 
-    Legyen $v\in V$ olyan vektor, amelyhez tartozó kis minimálpolinom lehető legnagyobb fokszámú,
+    Legyen $v\in V$ olyan vektor, amelyhez tartozó lokális minimálpolinom lehető legnagyobb fokszámú,
     azaz
     \[
         \deg p_v\geq \deg p_x
     \]
     minden $x\in V$ mellett.
-    Ekkor a $p_v$ kis minimálpolinom egyben a transzformáció minimálpolinomja is.
+    Ekkor a $p_v$ lokális minimálpolinom egyben a transzformáció minimálpolinomja is.
 \end{proposition}
 Persze ebből az állításból is látszik, hogy a transzformáció minimálpolinomjának fokszáma legfeljebb  a tér dimenziója.
 
@@ -16660,8 +16820,8 @@ Az eddigiektől független következő lemma invariáns altereknek egy polinom �
             \end{math}
             direktösszeg alakú előállítás is teljesül;
         \item
-            Ha az $u$ és $v$ vekotorok kis minimálpolinomja azonos,
-            akkor az $f\left( A \right)u$ és $f\left( A \right)v$ vektoroknak is ugyanaz a kis minimálpolinomja.
+            Ha az $u$ és $v$ vekotorok lokális minimálpolinomja azonos,
+            akkor az $f\left( A \right)u$ és $f\left( A \right)v$ vektoroknak is ugyanaz a lokális minimálpolinomja.
             \qedhere
     \end{enumerate}
     \label{le:cikl-egyert}
@@ -16699,7 +16859,7 @@ Az eddigiektől független következő lemma invariáns altereknek egy polinom �
     Legyen $M_0\subset V$ egy $A$-invariáns altér a $V$ vektortérben.
     Tegyük fel, hogy adott az $r,s$ pozitív egész, adottak az 
     $v_1,\dots,v_r\in V$, és a $w_1,\dots,w_s\in V$ vektorok
-    a hozzájuk tartozó $p_1,\dots,p_r$ és a $q_1,\dots,q_s$ kis minimálpolinomokkal.
+    a hozzájuk tartozó $p_1,\dots,p_r$ és a $q_1,\dots,q_s$ lokális minimálpolinomokkal.
     Tegyük fel, hogy 
     \begin{enumerate}
         \item $v_1,\dots,v_r$ egyike sem zérus;
@@ -16773,7 +16933,7 @@ Az eddigiektől független következő lemma invariáns altereknek egy polinom �
         \lin\left( f\left( A \right)w_s;A \right).
     \end{eqnarray*}
     A lemma harmadik pontja és az indukciós feltevés szerint a $f\left( A \right)v_j$ és az
-    $f\left( A \right)w_j$ vektoroknak azonos a kis minimálpolinomjuk a $j=1,\ldots,k$ mellett,
+    $f\left( A \right)w_j$ vektoroknak azonos a lokális minimálpolinomjuk a $j=1,\ldots,k$ mellett,
     így az 
     $\lin\left( f\left( A \right)v_j;A \right)$ és a 
     $\lin\left( f\left( A \right)w_j;A \right)$ alterek izomorfak.
@@ -16904,7 +17064,7 @@ vektorrendszer bázisa $V$-nek. A transzformáció ezen bázisban felírt mátri
         \oplus\ldots\oplus
         \lin\left( v_s;A \right)
     \]
-    alakban ahol $p_j$ a $v_j$ vektorhoz tartozó kis minimálpolinom.
+    alakban ahol $p_j$ a $v_j$ vektorhoz tartozó lokális minimálpolinom.
     Tudjuk, hogy $p_1=m$ a minimálpolinom,
     és minden $j=2,\ldots,s$ mellett $p_j|p_{j-1}$.
     \begin{enumerate}
@@ -16912,7 +17072,7 @@ vektorrendszer bázisa $V$-nek. A transzformáció ezen bázisban felírt mátri
     Az is világos, hogy ha megszorítjuk a transzformációt a 
     $\lin\left( v_j;A \right)$ invariáns altérre, akkor ennek a megszorított transzformációnak
     a minimálpolinomja egybeesik a karakterisztikus polinomjával, és pedig ez éppen a $p_j$
-    kis minimálpolinom.
+    lokális minimálpolinom.
     A determináns definíciója miatt a karakterisztikus polinomja $A$-nak az egyes invariáns altereken vett karakterisztikus polinomok szorzata, azaz
     \[
         k\left( t \right)
