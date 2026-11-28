@@ -4799,10 +4799,14 @@ az utolsó táblázatban a nem csupa zérus sorok száma mindig azonos, mégpedi
 \begin{definition}
     Ha $A$ egy $n\times m$ méretű mátrix, akkor a mátrix \emph{magterén}\index{magtér} az 
     \[
+        \ker A
+        =
         \left\{ x\in \mathbb{F}^m:Ax=0 \right\}
     \]
     homogén lineáris egyenletrendszer megoldás alterét értjük.
-    Az $A$ \emph{defektusa}\index{defektus} a magtér dimenziója.
+    A magtér a végesen generált $\mathbb{F}^m$ vektortér egy altere,
+    ezért maga is végesen generált.
+    Az $A$ mátrix \emph{defektusa}\index{defektus} a $\ker A$ magterének dimenziója.
 \end{definition}
 \begin{proposition}
     Minden mátrix esetén a rang és a defektus összege az oszlopok száma.
@@ -15608,14 +15612,26 @@ páratlan dimenziójú valós vektortér felett.
 	\[
 		AB=L_1\left( B \right)+iL_2\left( B \right).
 	\]
-	E két operátor felcserélhető, hiszen tetszőleges $B\in\mathcal{H}$ mellett, ugyanis
+	E két operátor felcserélhető,%
+    \footnote{
+        Rögzített $A_1,A_2\in L(V)$ mellett legyen 
+        $T_{A_1}\left( B \right)=A_1B$ a jobbszorzás, és
+        $S_{A_2}\left( B \right)=BA_2$ a balszorzás transzformáció.
+        Világos, hogy 
+        $TS\left( B \right)=A_1(BA_{2})=(A_1B)A_2=ST\left( B \right)$.
+        Kis számolás után látható, 
+        hogy kommutáló transzformációk egy-egy lineáris kombinációja is kummutál egymással,
+        de $L_1=\frac{1}{2}T_A+\frac{1}{2}S_{A^*}$, 
+        és $L_2=\frac{1}{2i}T_A-\frac{1}{2i}S_{A^*}$.
+    }
+    hiszen tetszőleges $B\in\mathcal{H}$ mellett 
 	\begin{eqnarray*}
-		L_1\circ L_2\left( B \right)=
+		&&(L_1\circ L_2) B =
 		\frac{1}{4i}\left( A\left( AB-BA^* \right)+\left( AB-BA^* \right)A^* \right)=
-		\frac{1}{4i}\left( A^2B+BA^{*2} \right)&&\\
-		L_2\circ L_1\left( B \right)=
+		\frac{1}{4i}\left( A^2B-BA^{*2} \right)\\
+		&&(L_2\circ L_1) B =
 		\frac{1}{4i}\left( A\left( AB+BA^* \right)-\left( AB+BA^* \right)A^* \right)=
-		\frac{1}{4i}\left( A^2B+BA^{*2} \right)&.&
+		\frac{1}{4i}\left( A^2B-BA^{*2} \right).
 	\end{eqnarray*}
 	Alkalmazhatjuk az $n^2$ páratlan dimenziós valós vektortérre az előző lemmát.
 	Létezik $B\in\mathcal{H}$ nem a konstans zéró transzformáció és
