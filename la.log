@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.10.1)  1 DEC 2026 16:43
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.10.1)  1 DEC 2026 17:15
  restricted system commands enabled.
  file:line:error style messages enabled.
 **la.tex
@@ -4678,16 +4678,16 @@ Package logreq Info: Writing requests to 'la.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 40701 strings out of 475604
+ 40721 strings out of 475604
  156335,2373549 words of node,token memory allocated
- 5354 words of node memory still in use:
+ 5384 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 58 glue, 4 kern, 1 penalty, 2 margin_k
-ern, 4 glyph, 926 attribute, 198 glue_spec, 926 attribute_list, 3 write, 1 pdf_a
+ern, 4 glyph, 929 attribute, 198 glue_spec, 929 attribute_list, 3 write, 4 pdf_a
 ction nodes
-   avail lists: 1:13,2:1403,3:441,4:146,5:1024,6:268,7:10828,8:136,9:2800,10:26,
+   avail lists: 1:13,2:1404,3:441,4:146,5:1024,6:268,7:10828,8:136,9:2800,10:26,
 11:1199
- 61884 multiletter control sequences out of 65536+600000
- 185 fonts using 56064063 bytes
+ 61900 multiletter control sequences out of 65536+600000
+ 185 fonts using 56063959 bytes
  86i,17n,115p,1194b,2218s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/texlive/texdir/texmf-dist/fonts/truetype/public/dejavu/DejaVuSans.ttf></op
 t/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyrepagella-bold.o
@@ -4703,10 +4703,10 @@ t/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyreadventor-bold.
 otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texgyrepagell
 a-italic.otf></opt/texlive/texdir/texmf-dist/fonts/opentype/public/tex-gyre/texg
 yrepagella-regular.otf>
-Output written on la.pdf (249 pages, 9382817 bytes).
+Output written on la.pdf (249 pages, 9385077 bytes).
 
-PDF statistics: 3165 PDF objects out of 3580 (max. 8388607)
- 2848 compressed objects within 29 object streams
- 1191 named destinations out of 1200 (max. 1048576)
+PDF statistics: 3180 PDF objects out of 3580 (max. 8388607)
+ 2863 compressed objects within 29 object streams
+ 1195 named destinations out of 1200 (max. 1048576)
  809 words of extra memory for PDF output out of 10000 (max. 100000000)
 
