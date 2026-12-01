@@ -55,14 +55,12 @@
 \fxsetup{status=final, theme=color}
 \renewcommand{\fixmelogo}{\textcolor{black}{\colorbox{Firebrick1}{\textsf{\textbf{FIX}}}}}
 %
-\usepackage[missing={GitHub:},dirty={(Munka alatt)},mark]{gitinfo2}
-%\usepackage[mark,dirty={(Dirty)}]{gitinfo2}
-%\edef\gitBranch{\gitBranch}
-\renewcommand{\gitMarkFormat}{\normalfont\color{gray}\footnotesize\ttfamily}
-\renewcommand{\gitMark}{Branch: \gitBranch\,@\,\gitFirstTagDescribe{}
-    \textbullet{}
-    Date: \gitAuthorIsoDate
-}
+%\usepackage[missing={GitHub:},dirty={(Munka alatt)},mark]{gitinfo2}
+%\renewcommand{\gitMarkFormat}{\normalfont\color{gray}\footnotesize\ttfamily}
+%\renewcommand{\gitMark}{Branch: \gitBranch\,@\,\gitFirstTagDescribe{}
+%    \textbullet{}
+%    Date: \gitAuthorIsoDate
+%    }
 %
 \usepackage[inline]{enumitem}
 \usepackage[a4paper]{geometry}
@@ -259,41 +257,74 @@
 \includegraphics[width=\linewidth]{Hortus_Deliciarum,_Die_Philosophie_mit_den_sieben_freien_Künsten.JPG}
 
 \vspace{\fill}
-{\printbooktitle{Lineáris Algebra}}\par
+{\printbooktitle{Magyarkuti Gyula}
+
+\bigskip
+\printbooktitle{Lineáris Algebra}}\par
 }
 \newpage
 \thispagestyle{empty}
 \phantom{Ez egy szándékosan üres lap}
 \newpage
 \thispagestyle{empty}
-\section*{\texttt{Verzió információk}}
-%}
-{\ttfamily
-	\begin{center}
-		\begin{tabular}{l|r}
-			\hline
-			References         & \gitReferences       \\
-			Branch             & \gitBranch           \\
-			Dirty              & \gitDirty            \\
-			Hash               & \gitHash             \\
-			Author Iso Date    & \gitAuthorIsoDate    \\
-			\hline
-			First Tag Describe & \gitFirstTagDescribe \\
-			Reln               & \gitReln             \\
-			Roff               & \gitRoff             \\
-			Tags               & \gitTags             \\
-			Describe           & \gitDescribe         \\
-			\hline
-		\end{tabular}
-	\end{center}
+{\centering
+{\printbooktitle{Magyarkuti Gyula}
+
+\bigskip
+\printbooktitle{Lineáris Algebra}}\par
 }
+
+\vspace{\fill}
+\noindent Budapesti Corvinus Egyetem\\
+Matematika Tanszék
+
+\noindent 2026.
+%\section*{\texttt{Verzió információk}}
+%}
+%{\ttfamily
+%	\begin{center}
+%		\begin{tabular}{l|r}
+%			\hline
+%			References         & \gitReferences       \\
+%			Branch             & \gitBranch           \\
+%			Dirty              & \gitDirty            \\
+%			Hash               & \gitHash             \\
+%			Author Iso Date    & \gitAuthorIsoDate    \\
+%			\hline
+%			First Tag Describe & \gitFirstTagDescribe \\
+%			Reln               & \gitReln             \\
+%			Roff               & \gitRoff             \\
+%			Tags               & \gitTags             \\
+%			Describe           & \gitDescribe         \\
+%			\hline
+%		\end{tabular}
+%	\end{center}
+%}
 \chapter{Előszó}
 %\epigraphhead[70]{\epigraph{\Quote}{\textit{\Author}}}
 \epigraphhead[70]{\epigraph{\dots\ Evezz a mélyre,\ \dots}{\textit{Lk 5,4}}}
 \scwords%
-A legfontosabb forrás \parencite{DancsPuskas2001}.
+A tankönyv a Budapesti Corvinus Egyetem Gazdaság- és pénzügyi-matematikai elemzés szakja
+Lineáris Algebra I. és II. tárgyainak anyagát tartalmazza. 
+A tananyag kidolgozása és kialakítása elsősorban Puskás Csaba tanárúr munkája.
+E könyv írója rengeteget tanult Puskás tanárúrtól, így ami érték van a könyvben az mind 
+Puskás tanárúr érdeme.
+Ennek megfelelően a legfontosabb forrásnak \parencite{DancsPuskas2001}-et tekintem.
+Érdemes és ajánlott a két könyv összevetése, továbbértelmezése, az ottani feladatok megoldása.
 
+Jelen tananyag leírására azért éreztem késztetést, mert a szakon a Lineáris Algebra tárgy
+oktatása az évek alatt átrendeződött elsősorban az óraszámok csökkenése következtében.
+Az eredeti célom az volt, hogy azt és csak azt tartalmazza a tankönyv, 
+ami a két szemeszter alatt letanítható és megtanulható. 
+A könyv a gyakorlatok anyagát nem tartalmazza, de tartalmaz olyan részeket, amiket 
+a gyakorlatokon érdemes megérteni. Ezeknek a számolgatós részeknek a szerepe
+az illusztráción túl elsősorban az, hogy a földre húzza a nehezebb gondolatokat.
+Érdemes az olvasónak külön figyelni erre.
 %\ldots\fxnote{Újra gondolni! Esetleg Platon?}
+Minden bevezető lineáris algebra könyvnek alapdilemmája, 
+hogy mennyire építse a Gauss-elimináció variánsaira az anyag megértését. 
+Követve Puskás tanárúr gondolatát, az eliminációs algoritmust nem használom közvetlenül
+tételek igazolására, de sokkal inkább azok illusztrálására.
 
 Igyekszem strukturáltan írni.
 Kicsi, atomszerű építőkövek egymás utáni megértése visz az anyagban előre,
@@ -311,12 +342,14 @@ Ez egyetlen matematikai diszciplína esetében sem igaz!
 Az olvasónak igyekeznie kell,
 hogy meglássa mi a legfontosabb gondolat a sok-sok állításnak,
 mint építménynek egy-egy ,,nyilvánvaló következményében''.
-
 Hogy e kis lépések egymástól még határozottabban váljanak el azt az írás
 tipográfiája is erősíti azzal,
 az állítás-szerű környezeteket a \,\myqedsymbol~,
 és a bizonyítás környezetet a \,\qedsymbol~ karakterekkel zárom le.
 
+A könyv élő módon változik ami, a 
+\href{https://magyarkuti.github.io/linearalgebra/}{Github} felületen követhető:
+Minden hibát, ötletet, örömmel fogadok.
 Köszönetem szeretném kifejezni mindenkinek, aki olvassa a könyvet. 
 Korábbi és jelenlegi hallgatóim közül sokan a megtalált hibákat is javították,
 amiért külön köszönet illeti őket. 
@@ -17639,7 +17672,7 @@ Most tekintsük a
 inhomogén lineáris egyenletrendszereket.
 Az egyenletrendszerek baloldalának együtthatómátrixai azonosak.
 A sorok lineárisan független rendszert alkotnak.
-Még akkor is ha 3-nál több változó lenne, de akármilyen jobboldal mellett is van megoldása a rendszereknek.\fxwarning{Hivatkozás!!}
+Még akkor is ha 3-nál több változó lenne, de akármilyen jobboldal mellett is van megoldása a rendszereknek.%\fxwarning{Hivatkozás!!}
 Speciálisan olyan $z_1,z_2,z_3$ számok is léteznek, melyek az első inhomogént rendszert elégítik ki, ergo
 \[
     Q\left( z_1,z_2,z_3 \right)=2+\frac{15}{2}>0
@@ -17784,7 +17817,7 @@ ha a változók megoldásai az
 homogén lineáris egyenletrendszernek.
 A fenti lineáris rendszer együttható mátrixa éppen a segédsorokból áll, tehát $2$ a rendszer rangja.
 Több ismeretlen van, mint vátozó, ergo a homogén rendszernek van nem triviális megoldása.
-\fxwarning{Hivatkozás!}
+%\fxwarning{Hivatkozás!}
 Létezik tehát $\left( x_1,x_2,x_3,x_4 \right)\neq 0$ vektor, melyre
 \[
     Q\left( x_1,x_2,x_3,x_4 \right)=0.
