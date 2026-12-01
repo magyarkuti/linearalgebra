@@ -55,12 +55,12 @@
 \fxsetup{status=final, theme=color}
 \renewcommand{\fixmelogo}{\textcolor{black}{\colorbox{Firebrick1}{\textsf{\textbf{FIX}}}}}
 %
-%\usepackage[missing={GitHub:},dirty={(Munka alatt)},mark]{gitinfo2}
-%\renewcommand{\gitMarkFormat}{\normalfont\color{gray}\footnotesize\ttfamily}
-%\renewcommand{\gitMark}{Branch: \gitBranch\,@\,\gitFirstTagDescribe{}
-%    \textbullet{}
-%    Date: \gitAuthorIsoDate
-%    }
+\usepackage[missing={GitHub:},dirty={(Munka alatt)},mark]{gitinfo2}
+\renewcommand{\gitMarkFormat}{\normalfont\color{gray}\footnotesize\ttfamily}
+\renewcommand{\gitMark}{Branch: \gitBranch\,@\,\gitFirstTagDescribe{}
+    \textbullet{}
+    Date: \gitAuthorIsoDate
+    }
 %
 \usepackage[inline]{enumitem}
 \usepackage[a4paper]{geometry}
@@ -279,27 +279,26 @@
 Matematika Tanszék
 
 \noindent 2026.
-%\section*{\texttt{Verzió információk}}
-%}
-%{\ttfamily
+\section*{\texttt{Verzió információk}}
+{\ttfamily
 %	\begin{center}
-%		\begin{tabular}{l|r}
-%			\hline
-%			References         & \gitReferences       \\
-%			Branch             & \gitBranch           \\
-%			Dirty              & \gitDirty            \\
-%			Hash               & \gitHash             \\
-%			Author Iso Date    & \gitAuthorIsoDate    \\
-%			\hline
-%			First Tag Describe & \gitFirstTagDescribe \\
-%			Reln               & \gitReln             \\
-%			Roff               & \gitRoff             \\
-%			Tags               & \gitTags             \\
-%			Describe           & \gitDescribe         \\
-%			\hline
-%		\end{tabular}
+		\begin{tabular}{l|r}
+			\hline
+			References         & \gitReferences       \\
+			Branch             & \gitBranch           \\
+			Dirty              & \gitDirty            \\
+			Hash               & \gitHash             \\
+			Author Iso Date    & \gitAuthorIsoDate    \\
+			\hline
+			First Tag Describe & \gitFirstTagDescribe \\
+			Reln               & \gitReln             \\
+			Roff               & \gitRoff             \\
+			Tags               & \gitTags             \\
+			Describe           & \gitDescribe         \\
+			\hline
+		\end{tabular}
 %	\end{center}
-%}
+}
 \chapter{Előszó}
 %\epigraphhead[70]{\epigraph{\Quote}{\textit{\Author}}}
 \epigraphhead[70]{\epigraph{\dots\ Evezz a mélyre,\ \dots}{\textit{Lk 5,4}}}
